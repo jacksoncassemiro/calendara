@@ -37,7 +37,7 @@ jobs:
           test -f dist/playground/index.html
           if find dist/playground -type l | grep -q .; then echo 'Site must not contain symbolic links.' >&2; exit 1; fi
           if find dist/playground -type f \( -name '*.log' -o -name '.env*' -o -name '*.tgz' \) | grep -q .; then echo 'Unexpected private/build file in site output.' >&2; exit 1; fi
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist/playground
           retention-days: 1
